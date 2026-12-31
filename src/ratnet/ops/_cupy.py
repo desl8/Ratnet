@@ -9,16 +9,16 @@ from ratnet.ops._base import Backend
 from ratnet.device import get_default_dtype
 
 
-def _cast(a, dtype):
+def _cast(a: cu.ndarray, dtype: str | None = None) -> cu.ndarray:
     return a.astype(dtype) if dtype is not None else a
 
 
 class CupyBackend(Backend):
-    def __init__(self):
+    def __init__(self) -> None:
         self.name = "cuda"
 
     def asarray(self, data: cu.ndarray, dtype: str | None = None) -> cu.ndarray:
-        return cu.array(data, dtype=dtype)
+        return cu.array(data, dtype=dtype or get_default_dtype())
 
     def zeros(self, shape: tuple[int, ...], dtype: str | None = None) -> cu.ndarray:
         return cu.zeros(shape, dtype=dtype or get_default_dtype())
@@ -77,17 +77,23 @@ class CupyBackend(Backend):
     ) -> cu.ndarray:
         return _cast(cu.where(condition, x, y), dtype)
 
-    def sum(self, a: cu.ndarray, axis=None, dtype: str | None = None) -> cu.ndarray:
-        return _cast(cu.sum(a, axis=axis), dtype)
+    def sum(self, a: cu.ndarray, axis: int | None = None, dtype: str | None = None) -> cu.ndarray:
+        return _cast(cu.sum(a, axis=axis, keepdims=False), dtype)
 
-    def mean(self, a: cu.ndarray, axis=None, dtype: str | None = None) -> cu.ndarray:
+    def mean(self, a: cu.ndarray, axis: int | None = None, dtype: str | None = None) -> cu.ndarray:
         return _cast(cu.mean(a, axis=axis), dtype)
 
-    def max(self, a: cu.ndarray, axis=None, dtype: str | None = None) -> cu.ndarray:
+    def max(self, a: cu.ndarray, axis: int | None = None, dtype: str | None = None) -> cu.ndarray:
         return _cast(cu.max(a, axis=axis), dtype)
 
-    def min(self, a: cu.ndarray, axis=None, dtype: str | None = None) -> cu.ndarray:
+    def min(self, a: cu.ndarray, axis: int | None = None, dtype: str | None = None) -> cu.ndarray:
         return _cast(cu.min(a, axis=axis), dtype)
+
+    def softmax(self, a: cu.ndarray, axis: int = -1, dtype: str | None = None) -> cu.ndarray:
+        m = cu.max(a, axis=axis, keepdims=True)
+        s = cu.exp(a - m)
+        s /= cu.sum(s, axis=axis, keepdims=True)
+        return _cast(s, dtype)
 
     def matmul(self, a: cu.ndarray, b: cu.ndarray, dtype: str | None = None) -> cu.ndarray:
         return _cast(cu.matmul(a, b), dtype)
@@ -97,10 +103,14 @@ class CupyBackend(Backend):
     ) -> cu.ndarray:
         return _cast(cu.reshape(a, shape), dtype)
 
-    def transpose(self, a: cu.ndarray, axes=None, dtype: str | None = None) -> cu.ndarray:
+    def transpose(
+        self, a: cu.ndarray, axes: tuple[int, ...] | None = None, dtype: str | None = None
+    ) -> cu.ndarray:
         return _cast(cu.transpose(a, axes=axes), dtype)
 
-    def concat(self, arrays: list[cu.ndarray], axis=0, dtype: str | None = None) -> cu.ndarray:
+    def concat(
+        self, arrays: list[cu.ndarray], axis: int = 0, dtype: str | None = None
+    ) -> cu.ndarray:
         return _cast(cu.concatenate(arrays, axis=axis), dtype)
 
     def getitem(self, a: cu.ndarray, index: Any, dtype: str | None = None) -> cu.ndarray:

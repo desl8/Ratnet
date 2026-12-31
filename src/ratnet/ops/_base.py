@@ -4,8 +4,8 @@
 
 
 class Backend:
-    def __init__(self):
+    def __init__(self) -> None:
         self.name = "base"
 
-    def __repr__(self):
+    def __repr__(self) -> str:
         return f"Backend(name={self.name})"

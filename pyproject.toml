@@ -8,7 +8,7 @@ version = "0.1.0"
 description = "A small autograd + neural network library with a swappable NumPy/CuPy backend"
 readme = "README.md"
 requires-python = ">=3.10"
-license = { text = "MIT" }
+license = { text = "MITNC-1.1" }
 dependencies = ["numpy>=2.0"]
 
 [project.optional-dependencies]

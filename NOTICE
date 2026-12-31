@@ -1,0 +1,7 @@
+Ratnet includes a port of the Adalpha optimizer algorithm.
+
+Adalpha: Copyright Max Clemetsen. Licensed under the Apache License, Version 2.0.
+Source: https://github.com/MaxedPC08/Adalpha
+
+The ratnet implementation in src/ratnet/optim/adalpha.py is a rewrite in NumPy/CuPy
+and does not import or include TensorFlow code.

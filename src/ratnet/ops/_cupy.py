@@ -10,7 +10,7 @@ from ratnet.ops._base import Backend
 
 class CupyBackend(Backend):
     def __init__(self):
-        self.name = "gpu"
+        self.name = "cuda"
 
     def asarray(self, data: cu.ndarray, dtype: str | None = None) -> cu.ndarray:
         return cu.array(data, dtype=dtype)

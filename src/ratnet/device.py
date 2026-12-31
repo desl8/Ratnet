@@ -1,13 +1,12 @@
-"""Device module for Ratnet."""
+#Copyright (c) 2026 Kevin Pettibone
 
-# src/ratnet/device.py
-import importlib
+"""Device module for Ratnet."""
 
 _DEFAULT_DEVICE = "cpu"
 _DEFAULT_DTYPE = "float32"
 _backends = {}
 
-def get_backend(device: str = None):
+def get_backend(device: str = None) -> NumpyBackend | CupyBackend:
     device = device or _DEFAULT_DEVICE
     if device not in _backends:
         if device == "cpu":
@@ -20,6 +19,12 @@ def get_backend(device: str = None):
             raise ValueError(f"Unsupported device: {device}")
     return _backends[device]
 
-def synchronize(device: str = None):
+def synchronize(device: str = None) -> None:
     if (device or _DEFAULT_DEVICE) == "cuda":
         get_backend("cuda").synchronize()
+
+def get_default_device() -> str:
+    return _DEFAULT_DEVICE
+
+def get_default_dtype() -> str:
+    return _DEFAULT_DTYPE

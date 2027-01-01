@@ -3,7 +3,7 @@
 """Operations for Ratnet."""
 
 from typing import Any, Sequence
-from ratnet.device import get_backend
+from ..device import get_backend
 
 Array = Any
 

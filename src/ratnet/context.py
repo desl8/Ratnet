@@ -30,6 +30,7 @@ def no_grad() -> Generator[None, None, None]:
         _grad_enabled = old
 
 
+@contextmanager
 def enable_grad() -> Generator[None, None, None]:
     global _grad_enabled
     old = _grad_enabled
@@ -40,6 +41,7 @@ def enable_grad() -> Generator[None, None, None]:
         _grad_enabled = old
 
 
+@contextmanager
 def backward_guard() -> Generator[None, None, None]:
     global _in_backward
     if _in_backward:

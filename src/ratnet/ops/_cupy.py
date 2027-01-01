@@ -5,8 +5,8 @@
 from __future__ import annotations
 from typing import Any
 import cupy as cu
-from ratnet.ops._base import Backend
-from ratnet.device import get_default_dtype
+from ..ops._base import Backend
+from ..device import get_default_dtype
 
 
 def _cast(a: cu.ndarray, dtype: str | None = None) -> cu.ndarray:

@@ -5,8 +5,8 @@
 from __future__ import annotations
 from typing import Any
 import numpy as np
-from ratnet.ops._base import Backend
-from ratnet.device import get_default_dtype
+from ..ops._base import Backend
+from ..device import get_default_dtype
 
 
 def _cast(a: np.ndarray, dtype: str | None = None) -> np.ndarray:

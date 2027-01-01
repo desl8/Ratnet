@@ -3,6 +3,11 @@
 """Device module for Ratnet."""
 
 from __future__ import annotations
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from .ops._numpy import NumpyBackend
+    from .ops._cupy import CupyBackend
 
 _DEFAULT_DEVICE = "cpu"
 _DEFAULT_DTYPE = "float32"

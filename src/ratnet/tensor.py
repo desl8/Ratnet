@@ -29,6 +29,8 @@ class Tensor:
         self._data = backend.asarray(
             data if data is not None else [], dtype=dtype or get_default_dtype()
         )
+        if requires_grad and self.dtype not in _FLOAT_DTYPES:
+            raise ValueError("requires_grad is only supported for float tensors")
         self.requires_grad = requires_grad
         self.grad = None
         self._parents = []
@@ -37,6 +39,10 @@ class Tensor:
     @property
     def shape(self) -> tuple[int, ...]:
         return tuple(self._data.shape)
+
+    @property
+    def dtype(self) -> str:
+        return str(self._data.dtype)
 
     @property
     def device(self) -> str:
@@ -51,5 +57,11 @@ class Tensor:
         return int(self._data.size)
 
     def __repr__(self) -> str:
-        body = repr(self._data) if self.size <= 1000 else "<Array too large>"
-        return f"Tensor({body}, shape={self.shape}, device={self.device}, requires_grad={self.requires_grad})"
+        if self.size <= 1000:
+            body = repr(self._data)
+        else:
+            body = f"shape={self.shape}, dtype={self.dtype}"
+        extras = [f"device={self.device}"]
+        if self.requires_grad:
+            extras.append("requires_grad=True")
+        return f"Tensor({body}, {', '.join(extras)})"
